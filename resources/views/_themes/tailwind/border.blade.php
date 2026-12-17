@@ -38,4 +38,8 @@ return [
     'right-lg' => 'border-r-4',
     'right-xl' => 'border-r-8',
 
+    'default' => 'border-gray-200',
+    'default-dark' => 'dark:border-gray-700',
+    'strong' => 'border-gray-400',
+    'strong-dark' => 'dark:border-gray-600',
 ];

@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'xs' => "text-xs",
     'sm' => "text-sm",
     'md' => "text-base",
     'lg' => "text-lg",

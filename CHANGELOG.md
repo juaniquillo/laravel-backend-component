@@ -1,6 +1,18 @@
 # Changelog
 
-## [Unreleased]
+## [0.12.1] - 2026-12-16
+
+### Added
+
+- New Tailwind theme primitives (all additive, existing keys unchanged):
+  - `background`: `white`, `transparent`, `success-lighter`, `warning-lighter`, `secondary-lighter`, `warning-dark`, `secondary-light-dark`, `success-lighter-dark`, `warning-lighter-dark`, `secondary-lighter-dark`
+  - `border`: `default`, `default-dark`, `strong`, `strong-dark`
+  - `display`: `inline-flex`, `inline-flex-md`, `inline-flex-lg`
+  - `text`: `xs`
+  - `flex`: `justify-between`, `shrink-0`
+  - `padding`: `chip`
+
+## [0.12.0] - 2026-11-11
 
 ### Added
 

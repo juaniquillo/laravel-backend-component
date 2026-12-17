@@ -23,8 +23,11 @@ return [
     'justify-center' => "justify-center",
     'justify-start' => "justify-start",
     'justify-end' => "justify-end",
+    'justify-between' => "justify-between",
     'justify-baseline' => "justify-baseline",
     'justify-stretch' => "justify-stretch",
+
+    'shrink-0' => "shrink-0",
     
     'justify-items-start' => "justify-items-start",
     'justify-items-end' => "justify-items-end",
