@@ -21,6 +21,10 @@ return [
     'inline-block-md' => 'md:inline-block',
     'inline-block-lg' => 'lg:inline-block',
 
+    'inline-flex' => 'inline-flex',
+    'inline-flex-md' => 'md:inline-flex',
+    'inline-flex-lg' => 'lg:inline-flex',
+
     'table' => 'table',
     'table-md' => 'md:table',
     'table-lg' => 'lg:table',

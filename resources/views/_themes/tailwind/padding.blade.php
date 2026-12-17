@@ -31,6 +31,7 @@ return [
 
     'button' => "py-2 px-4",
     'button-compact' => "py-1 px-2",
+    'chip' => "px-2 py-1",
     'button-medium' => "py-1 px-3",
     'button-big' => "py-4 px-5",
     'link' => "px-1",
