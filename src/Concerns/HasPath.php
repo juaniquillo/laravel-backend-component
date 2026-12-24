@@ -76,7 +76,7 @@ trait HasPath
         $path = $this->getPathOnly();
 
         return \trim(
-            (string) $this->getNamespace()
+            $this->getNamespace()
             .'components.'
             .($path ? $path.'.' : '')
             .$this->getName(),

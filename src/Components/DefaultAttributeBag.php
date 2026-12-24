@@ -15,17 +15,17 @@ readonly class DefaultAttributeBag implements AttributeBag
     public function __construct(
         /** @var array<string, int|string|null> $attributes */
         private array $attributes,
-        public readonly ?ContentsComponent $content = null,
-        public readonly ?string $themes = null,
-        public readonly ?string $path = null,
+        public ?ContentsComponent $content = null,
+        public ?string $themes = null,
+        public ?string $path = null,
         /** @var array<string, bool|string> $settings */
-        public readonly array $settings = [],
-        public readonly bool $isLivewire = false,
-        public readonly ?string $livewireKey = null,
+        public array $settings = [],
+        public bool $isLivewire = false,
+        public ?string $livewireKey = null,
         /** @var array<string, mixed> $livewireParams */
-        public readonly array $livewireParams = [],
+        public array $livewireParams = [],
         /** @var array<string, mixed> $props */
-        public readonly array $props = [],
+        public array $props = [],
     ) {}
 
     /** @return  array<string, int|string|null> */

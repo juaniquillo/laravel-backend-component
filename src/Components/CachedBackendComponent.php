@@ -65,7 +65,7 @@ final class CachedBackendComponent implements CompoundComponent, Htmlable, Livew
             'attributes' => $this->getAttributes(),
             'contents' => $this->processContent()->toArray(),
             'theme' => [
-                'manager' => \get_class($this->themeManager),
+                'manager' => $this->themeManager::class,
                 'themes' => $this->getThemes(),
                 'path' => $this->themeManager->getDefaultPath(),
                 'realPath' => $this->themeManager->getThemePath(),

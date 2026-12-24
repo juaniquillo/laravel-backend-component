@@ -64,7 +64,7 @@ final class MainBackendComponent implements CompoundComponent, Htmlable, Livewir
             'attributes' => $this->getAttributes(),
             'contents' => $this->processContent()->toArray(),
             'theme' => [
-                'manager' => \get_class($this->themeManager),
+                'manager' => $this->themeManager::class,
                 'themes' => $this->getThemes(),
                 'path' => $this->themeManager->getDefaultPath(),
                 'realPath' => $this->themeManager->getThemePath(),

@@ -14,6 +14,6 @@ trait IsBackendComponent
     {
         $json = \json_encode($this->toArray());
 
-        return $json ? $json : '';
+        return $json ?: '';
     }
 }
