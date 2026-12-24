@@ -23,9 +23,7 @@ class LocalComponentFactory implements StaticFactory
     public static function make(string|BackedEnum $name): Htmlable|CompoundComponent
     {
 
-        $component = (new MainBackendComponent($name, new LocalThemeManager))
+        return (new MainBackendComponent($name, new LocalThemeManager))
             ->useLocal();
-
-        return $component;
     }
 }

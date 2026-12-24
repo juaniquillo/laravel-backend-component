@@ -124,7 +124,7 @@ final class ModalUtil
         /** @var array<string|int, string|int|CompoundComponent> $innerItems */
         $innerItems = [];
 
-        if ($this->title !== null) {
+        if ($this->title instanceof CompoundComponent) {
             $innerItems['title'] = $this->title;
         }
 
@@ -138,7 +138,7 @@ final class ModalUtil
 
         $innerItems[] = $content;
 
-        if ($this->footer !== null) {
+        if ($this->footer instanceof CompoundComponent) {
             $innerItems['footer'] = $this->footer;
         }
 

@@ -163,10 +163,10 @@ final class TableUtilTest extends TestCase
                 [
                     new CellBag(
                         content: 'first row first column',
+                        theme: $theme,
                         attributes: [
                             'rowspan' => '2',
                         ],
-                        theme: $theme,
                     ),
                     'first row second column',
                 ],

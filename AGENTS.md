@@ -3,11 +3,12 @@
 ## Commands
 
 - `composer test`, Run PHPUnit (Orchestra Testbench)
-- `composer qa`, Run format (Pint) + typecheck (PHPStan) + tests in sequence
+- `composer qa`, Run Rector check + format (Pint) + typecheck (PHPStan) + tests in sequence
 - `vendor/bin/pint`, Fix code style (enforces `declare_strict_types`)
 - `vendor/bin/phpstan`, Static analysis at level 9 (memory limit: 1G)
+- `composer rector`, Apply Rector refactors; `composer rector:check` previews them (`rector.php`, PHP 8.4 set + deadCode + codeQuality)
 
-**Order matters**: `qa` runs `format → analyse → test`. Run them in this order before committing.
+**Order matters**: `qa` runs `rector:check → format → analyse → test`. Run them in this order before committing.
 
 ## Code style
 

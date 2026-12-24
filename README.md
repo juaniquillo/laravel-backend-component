@@ -1,6 +1,6 @@
 # Laravel Backend Component
 
-[![Tests](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/run-tests.yml/badge.svg)](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/run-tests.yml) [![PHPStan](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/phpstan.yml/badge.svg)](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/phpstan.yml) [![Laravel Pint](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/fix-php-code-style-issues.yml/badge.svg)](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/fix-php-code-style-issues.yml)
+[![Tests](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/run-tests.yml/badge.svg)](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/run-tests.yml) [![PHPStan](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/phpstan.yml/badge.svg)](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/phpstan.yml) [![Rector](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/rector.yml/badge.svg)](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/rector.yml) [![Laravel Pint](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/fix-php-code-style-issues.yml/badge.svg)](https://github.com/juaniquillo/laravel-backend-component/actions/workflows/fix-php-code-style-issues.yml)
 
 A package that simplifies the creation of dynamic, [Htmlable](https://api.laravel.com/docs/9.x/Illuminate/Contracts/Support/Htmlable.html) Laravel components.
 
@@ -152,7 +152,7 @@ Run tests using Composer:
 composer test
 ```
 
-If you're submitting a pull request, use the `qa` command, it runs `phpstan`, `pint`, and `tests`. These are the same checks performed in GitHub Actions
+If you're submitting a pull request, use the `qa` command, it runs `rector:check`, `pint`, `phpstan`, and `tests`. These are the same checks performed in GitHub Actions
 
 ```
 composer qa 

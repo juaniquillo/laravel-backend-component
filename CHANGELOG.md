@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0] - 2026-12-24
+
+### Changed (breaking)
+
+- Requires PHP `^8.4` (PHP 8.3 is no longer supported).
+- Rector added to dev tooling and QA (`composer rector`, `composer rector:check`), and the codebase modernized with the PHP 8.4 rule set.
+
 ## [0.12.1] - 2026-12-16
 
 ### Added

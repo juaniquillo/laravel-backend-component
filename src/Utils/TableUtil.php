@@ -72,9 +72,9 @@ final class TableUtil
      * }>>  $body
      */
     public function __construct(
-        private array $head,
-        private array $body,
-        private ThemeManager $themeManager = new DefaultThemeManager
+        private readonly array $head,
+        private readonly array $body,
+        private readonly ThemeManager $themeManager = new DefaultThemeManager
     ) {}
 
     /**
