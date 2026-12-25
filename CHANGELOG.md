@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.13.1] - 2026-12-25
+
+### Changed
+
+- Requires `juaniquillo/base-backend-component: ^0.2.0` (constraint-only; no API changes).
+
 ## [0.13.0] - 2026-12-24
 
 ### Changed (breaking)
