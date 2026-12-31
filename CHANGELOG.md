@@ -1,6 +1,12 @@
 # Changelog
 
-## [Unreleased]
+## [0.14.1] - 2026-12-31
+
+### Changed
+
+- Document the 0.14.0 named-slot release in the changelog.
+
+## [0.14.0] - 2026-12-31
 
 ### Added
 
