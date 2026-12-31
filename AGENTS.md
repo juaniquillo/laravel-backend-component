@@ -17,8 +17,8 @@
 - Prefix global PHP functions with `\` (e.g., `\is_array()`, `\count()`, `\trim()`)
 - Fluent return types (`: static`) on all setters
 - Namespaced helpers in `src/helpers.php`; import with `use function Juaniquillo\BackendComponents\processThemes;`
-- Framework-agnostic state lives in `juaniquillo/base-backend-component` (`^0.2.0`); this package composes its traits/contracts and adds only Blade rendering. State helpers (`cache`, `isComponent`, `isBackedEnum`) come from `Juaniquillo\BaseBackendComponent`.
-- Trait-per-concern pattern: 5 Blade-specific traits in `src/Concerns/` (`HasContent`, `HasPath`, `IsBackendComponent`, `IsCachable`, `IsLivewireComponent`); framework-agnostic state traits (`HasSettings`, `HasProps`, `IsThemeable`, `IsThemeManager`) come from the base package
+- Framework-agnostic state lives in `juaniquillo/base-backend-component` (`^0.3.0`); this package composes its traits/contracts and adds only Blade rendering. State helpers (`cache`, `isComponent`, `isBackedEnum`) come from `Juaniquillo\BaseBackendComponent`.
+- Trait-per-concern pattern: 6 Blade-specific traits in `src/Concerns/` (`HasContent`, `HasPath`, `IsBackendComponent`, `IsCachable`, `IsLivewireComponent`, `HasSlots`); framework-agnostic state traits (`HasSettings`, `HasProps`, `HasSlots`, `IsThemeable`, `IsThemeManager`) come from the base package, with the Blade-facing `HasSlots` adding `processSlots()` on top of the base slot storage
 
 ## Testing
 
@@ -309,6 +309,7 @@ $component = ComponentFactory::make(ComponentEnum::BUTTON)
 - **View resolution**: templates are included via `getViewPath()` (namespace + `components/` + optional `setPath()` subdirectory + name). `getComponentPath()` is the `x-dynamic-component` form and must not be used with `view()`/`@include`.
 - **Themes** live in `resources/views/_themes/tailwind/`. Each file returns a PHP array keyed by variant name.
 - **Serialization**: `$component->toArray()` / `ComponentDeserializer::fromArray($array)` preserves attributes, content, themes, paths and settings recursively. Livewire state is runtime-only.
+- **Slots**: `->setSlot('trigger', ...)` / `->setSlots([...])` / `->addToSlot(...)` on Blade-facing components (`PropsComponent`, flavor packages), rendered as Blade named slots through the shared third-party partial. Runtime-only, never serialized.
 - **Livewire**: Use `->setLivewire()`, `->setLivewireKey('key')`, `->setLivewireParams(['param' => 'value'])`. Runtime-only, never serialized.
 - **Themes accumulate by default**: `->setTheme('action', 'success')` then `->setTheme('action', 'error')` produces `['success', 'error']`. Use `->setTheme('action', 'error', overwrite: true)` to replace.
 
