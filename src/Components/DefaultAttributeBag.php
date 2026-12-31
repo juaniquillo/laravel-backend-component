@@ -26,6 +26,8 @@ readonly class DefaultAttributeBag implements AttributeBag
         public array $livewireParams = [],
         /** @var array<string, mixed> $props */
         public array $props = [],
+        /** @var array<string, DefaultContentsComponent> $slots */
+        public array $slots = [],
     ) {}
 
     /** @return  array<string, int|string|null> */
@@ -44,5 +46,16 @@ readonly class DefaultAttributeBag implements AttributeBag
     public function getAttributesAndProps(): array
     {
         return array_merge($this->getAttributes(), $this->props);
+    }
+
+    /**
+     * Slots travel beside attributes and props, never merged into them:
+     * slot names are not HTML attributes.
+     *
+     * @return array<string, DefaultContentsComponent>
+     */
+    public function getSlots(): array
+    {
+        return $this->slots;
     }
 }

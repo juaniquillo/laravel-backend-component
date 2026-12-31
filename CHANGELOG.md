@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Named-slot support: SlotsComponent contract and HasSlots trait from juaniquillo/base-backend-component ^0.3.0, a slots channel on DefaultAttributeBag, and slot rendering in the shared third-party component partial. PropsComponent implements the contract; slots are runtime-only and excluded from toArray().
+
 ## [0.13.1] - 2026-12-25
 
 ### Changed

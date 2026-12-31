@@ -9,6 +9,7 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\View\ComponentAttributeBag;
 use Juaniquillo\BackendComponents\Concerns\HasContent;
 use Juaniquillo\BackendComponents\Concerns\HasPath;
+use Juaniquillo\BackendComponents\Concerns\HasSlots;
 use Juaniquillo\BackendComponents\Concerns\IsBackendComponent;
 use Juaniquillo\BackendComponents\Themes\DefaultThemeManager;
 use Juaniquillo\BaseBackendComponent\Concerns\HasProps;
@@ -19,18 +20,20 @@ use Juaniquillo\BaseBackendComponent\Contracts\ContentComponent;
 use Juaniquillo\BaseBackendComponent\Contracts\PathComponent;
 use Juaniquillo\BaseBackendComponent\Contracts\PropsComponent as PropsContract;
 use Juaniquillo\BaseBackendComponent\Contracts\SettingsComponent;
+use Juaniquillo\BaseBackendComponent\Contracts\SlotsComponent;
 use Juaniquillo\BaseBackendComponent\Contracts\ThemeComponent;
 use Juaniquillo\BaseBackendComponent\Contracts\ThemeManager;
 
 /**
  * @phpstan-import-type ComponentArray from BackendComponent
  */
-final class PropsComponent implements BackendComponent, ContentComponent, Htmlable, PathComponent, PropsContract, SettingsComponent, ThemeComponent
+final class PropsComponent implements BackendComponent, ContentComponent, Htmlable, PathComponent, PropsContract, SettingsComponent, SlotsComponent, ThemeComponent
 {
     use HasContent;
     use HasPath;
     use HasProps;
     use HasSettings;
+    use HasSlots;
     use IsBackendComponent;
     use IsThemeable;
 
@@ -55,6 +58,7 @@ final class PropsComponent implements BackendComponent, ContentComponent, Htmlab
             path: $this->getComponentPath(),
             settings: $this->getSettings(),
             props: $this->getProps(),
+            slots: $this->processSlots(),
         );
     }
 
@@ -81,7 +85,8 @@ final class PropsComponent implements BackendComponent, ContentComponent, Htmlab
 
     public function toHtml(): string
     {
-        $attributes = $this->getAttributeBag()->getAttributesAndProps();
+        $bag = $this->getAttributeBag();
+        $attributes = $bag->getAttributesAndProps();
         $attributeBag = new ComponentAttributeBag($attributes);
 
         /**
@@ -93,6 +98,7 @@ final class PropsComponent implements BackendComponent, ContentComponent, Htmlab
         return \view($this->getContext().'_utilities.resolve-third-party-component')
             ->with('path', $this->getComponentPath())
             ->with('attributes', $attributeBag)
+            ->with('slots', $bag->getSlots())
             ->with('content', $this->processContent())
             ->render();
     }
